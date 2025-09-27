@@ -1,0 +1,11 @@
+version: "3.9"
+services:
+  api:
+    build: ./server
+    env_file: ./server/.env
+    ports: ["4001:4001"]
+  web:
+    build: ./web
+    env_file: ./web/.env
+    ports: ["5175:5175"]
+    depends_on: [api]
